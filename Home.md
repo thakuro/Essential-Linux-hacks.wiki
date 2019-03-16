@@ -88,3 +88,18 @@ When a filesystem is mounted, the user should own it and when it is unmounted, t
 /dev/vg03/lvol01 /opt/ais/app/httpd/alm   xfs defaults,_netdev 0 0
 /dev/vg04/lvol01 /opt/ais/logs/tomcat/alm xfs defaults,_netdev 0 0
 /dev/vg05/lvol01 /opt/ais/app/tomcat/alm  xfs defaults,_netdev 0 0
+
+
+15. If you get a error rebooting your server like this
+    # reboot
+    bash: /sbin/reboot: Input/output error
+    # shutdown -r now
+    bash: /sbin/shutdown: Input/output error
+
+    then this is the solution
+
+    echo 1 > /proc/sys/kernel/sysrq
+    echo b > /proc/sysrq-trigger
+
+    or 
+    echo "kernel.sysrq = 1" >> /etc/sysctl.conf
