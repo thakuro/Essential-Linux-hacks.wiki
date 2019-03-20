@@ -181,4 +181,11 @@ a@SERVER:~$ ps aux | grep 'Z'
 lvextend
 
 ### 27. View Kernel parameteres
-ipcs -l
+ipcs -l or sysctl -a
+
+### 28. Set kernel parameters
+# echo 0 > /proc/sys/net/ipv4/ip_forward
+# sysctl -w net.ipv4.ip_forward=0
+
+then sysctl -p for applying changes.
+
