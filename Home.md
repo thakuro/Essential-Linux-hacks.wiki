@@ -179,3 +179,6 @@ a@SERVER:~$ ps aux | grep 'Z'
 
 ### 26.How to extend a filesystem
 lvextend
+
+### 27. View Kernel parameteres
+ipcs -l
