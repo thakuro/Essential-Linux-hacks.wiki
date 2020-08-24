@@ -191,6 +191,6 @@ then sysctl -p for applying changes.
 
 ### 29. Binary reverse engineering
 go for strace for tracing system calls, ltrace to findout library calls
-strings and objdump also useful to findout keygens and stuff in a binary.
+strings,objdump and radare2 also useful to findout keygens and stuff in a binary.
 
 
