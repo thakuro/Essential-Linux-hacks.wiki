@@ -9,7 +9,6 @@ With this you will be able to ping the gateway
 
 Link:-  http://jodies.de/ipcalc?host=15.100.185.200&mask1=255.255.248.0&mask2=
 
-
 2. Unlock the account ###
 pam_tally2 --user thakurce --reset (Cent OS uses the pam authentication##
 ***This works well in cent os
@@ -39,7 +38,6 @@ ip route
 service iptables status
 traceroute p
 route -netmv route-eth1 backup.route-eth1 ##refer g97151g ,g49571g
-
 
 8. Edit fstab in readonly mode
 mount -o remount,rw / 
@@ -104,14 +102,11 @@ When a filesystem is mounted, the user should own it and when it is unmounted, t
     or 
     echo "kernel.sysrq = 1" >> /etc/sysctl.conf
 
-####16. Activate scsi device by echo	
+16. Activate scsi device by echo	
 	for BUS in /sys/class/scsi_host/host*/scan
 do
    echo "- - -" >  ${BUS}
 done
-
-
-
 
 17.How to get parent pid of a process
 ps -o ppid=
@@ -122,7 +117,7 @@ The pstree relation is: pstree -s -p 2072:
 init(1)───pulseaudio(2061)───gconf-helper(2072)
 
 
-#### 18.find out the location of where a process was executed
+18.find out the location of where a process was executed
 
 
 
@@ -131,11 +126,11 @@ So you got the process id, you can then look around the /proc/ virtual file syst
     /proc/23124/cwd - the current directory of process 23124
     /proc/23124/cmdline - the full command line of the process.
 
-#### 19.Determine which is the parent process of this defunct process and kill it. To know this run the command:
+19.Determine which is the parent process of this defunct process and kill it. To know this run the command:
 ps -ef | grep defunct
 
 
-##### 20. A zombie is already dead, so you cannot kill it. To clean up a zombie, it must be waited on by its parent, so killing the parent should work to eliminate the zombie. (After the parent dies, the zombie will be inherited by pid 1, which will wait on it and clear its entry in the process table.) If your daemon is spawning children that become zombies, you have a bug. Your daemon should notice when its children die and wait on them to determine their exit status.
+20. A zombie is already dead, so you cannot kill it. To clean up a zombie, it must be waited on by its parent, so killing the parent should work to eliminate the zombie. (After the parent dies, the zombie will be inherited by pid 1, which will wait on it and clear its entry in the process table.) If your daemon is spawning children that become zombies, you have a bug. Your daemon should notice when its children die and wait on them to determine their exit status.
 
 An example of how you might send a signal to every process that is the parent of a zombie (note that this is extremely crude and might kill processes that you do not intend. I do not recommend using this sort of sledge hammer):
 
@@ -147,18 +142,16 @@ kill $(ps -A -ostat,ppid | awk '/[zZ]/ && !a[$2]++ {print $2}')
 If the user or sysadmin did not kill the program the kernel may have. The kernel would only kill a process under exceptional circumstances such as extreme resource starvation (think mem+swap exhaustion).
 
 
-### 22.How to count all the lines of code in a directory recursively?
+22.How to count all the lines of code in a directory recursively?
 
 find . -name '*.php' | xargs wc -l
 
-####  23.How do I find all files containing specific text on Linux?
+23.How do I find all files containing specific text on Linux?
 
 grep -rnw '/path/to/somewhere/' -e 'pattern'
 
 
-###  24.How do I change permissions for a folder and all of its subfolders and files in one step in Linux?
-
-
+24.How do I change permissions for a folder and all of its subfolders and files in one step in Linux?
 
 The other answers are correct, in that chmod -R 755 will set these permissions to all files and subfolders in the tree. But why on earth would you want to? It might make sense for the directories, but why set the execute bit on all the files?
 
@@ -174,22 +167,22 @@ find /opt/lampp/htdocs -type f -exec chmod 644 {} \;
 
 
 
-#### 25.How to find a zombie process
+25.How to find a zombie process
 a@SERVER:~$ ps aux | grep 'Z'
 
-### 26.How to extend a filesystem
+26.How to extend a filesystem
 lvextend
 
-### 27. View Kernel parameteres
+27. View Kernel parameteres
 ipcs -l or sysctl -a
 
-### 28. Set kernel parameters
+28. Set kernel parameters
 # echo 0 > /proc/sys/net/ipv4/ip_forward
 # sysctl -w net.ipv4.ip_forward=0
 
 then sysctl -p for applying changes.
 
-### 29. Binary reverse engineering
+29. Binary reverse engineering
 go for strace for tracing system calls, ltrace to findout library calls
 strings,objdump and radare2 also useful to findout keygens and stuff in a binary.
 
