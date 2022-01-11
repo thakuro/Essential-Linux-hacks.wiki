@@ -125,28 +125,27 @@ So you got the process id, you can then look around the /proc/ virtual file syst
     /proc/23124/cmdline - the full command line of the process.
 
 19.Determine which is the parent process of this defunct process and kill it. To know this run the command:
-ps -ef | grep defunct
+    ps -ef | grep defunct
 
 
 20. A zombie is already dead, so you cannot kill it. To clean up a zombie, it must be waited on by its parent, so killing the parent should work to eliminate the zombie. (After the parent dies, the zombie will be inherited by pid 1, which will wait on it and clear its entry in the process table.) If your daemon is spawning children that become zombies, you have a bug. Your daemon should notice when its children die and wait on them to determine their exit status.
 
 An example of how you might send a signal to every process that is the parent of a zombie (note that this is extremely crude and might kill processes that you do not intend. I do not recommend using this sort of sledge hammer):
 
-kill $(ps -A -ostat,ppid | awk '/[zZ]/ && !a[$2]++ {print $2}')
+    kill $(ps -A -ostat,ppid | awk '/[zZ]/ && !a[$2]++ {print $2}')
 
-###  21.Why kernel killed my process
-
+21.Why kernel killed my process
 
 If the user or sysadmin did not kill the program the kernel may have. The kernel would only kill a process under exceptional circumstances such as extreme resource starvation (think mem+swap exhaustion).
 
 
 22.How to count all the lines of code in a directory recursively?
 
-find . -name '*.php' | xargs wc -l
+    find . -name '*.php' | xargs wc -l
 
 23.How do I find all files containing specific text on Linux?
 
-grep -rnw '/path/to/somewhere/' -e 'pattern'
+    grep -rnw '/path/to/somewhere/' -e 'pattern'
 
 24.How do I change permissions for a folder and all of its subfolders and files in one step in Linux?
 
@@ -156,24 +155,24 @@ I suspect what you really want to do is set the directories to 755 and either le
 
 To change all the directories to 755 (drwxr-xr-x):
 
-find /opt/lampp/htdocs -type d -exec chmod 755 {} \;
+    find /opt/lampp/htdocs -type d -exec chmod 755 {} \;
 
 To change all the files to 644 (-rw-r--r--):
 
-find /opt/lampp/htdocs -type f -exec chmod 644 {} \;
+    find /opt/lampp/htdocs -type f -exec chmod 644 {} \;
 
 25.How to find a zombie process
-a@SERVER:~$ ps aux | grep 'Z'
+    a@SERVER:~$ ps aux | grep 'Z'
 
 26.How to extend a filesystem
-lvextend
+    lvextend
 
 27. View Kernel parameteres
-ipcs -l or sysctl -a
+    ipcs -l or sysctl -a
 
 28. Set kernel parameters
-# echo 0 > /proc/sys/net/ipv4/ip_forward
-# sysctl -w net.ipv4.ip_forward=0
+    echo 0 > /proc/sys/net/ipv4/ip_forward
+    sysctl -w net.ipv4.ip_forward=0
 
 then sysctl -p for applying changes.
 
