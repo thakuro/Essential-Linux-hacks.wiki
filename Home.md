@@ -89,9 +89,9 @@ When a filesystem is mounted, the user should own it and when it is unmounted, t
 
 
 15. If you get a error rebooting your server like this
-    # reboot
+    reboot
     bash: /sbin/reboot: Input/output error
-    # shutdown -r now
+    shutdown -r now
     bash: /sbin/shutdown: Input/output error
 
     then this is the solution
@@ -118,8 +118,6 @@ init(1)───pulseaudio(2061)───gconf-helper(2072)
 
 
 18.find out the location of where a process was executed
-
-
 
 So you got the process id, you can then look around the /proc/ virtual file system. Everything is there. For e.g.
 
@@ -150,7 +148,6 @@ find . -name '*.php' | xargs wc -l
 
 grep -rnw '/path/to/somewhere/' -e 'pattern'
 
-
 24.How do I change permissions for a folder and all of its subfolders and files in one step in Linux?
 
 The other answers are correct, in that chmod -R 755 will set these permissions to all files and subfolders in the tree. But why on earth would you want to? It might make sense for the directories, but why set the execute bit on all the files?
@@ -164,8 +161,6 @@ find /opt/lampp/htdocs -type d -exec chmod 755 {} \;
 To change all the files to 644 (-rw-r--r--):
 
 find /opt/lampp/htdocs -type f -exec chmod 644 {} \;
-
-
 
 25.How to find a zombie process
 a@SERVER:~$ ps aux | grep 'Z'
@@ -185,5 +180,3 @@ then sysctl -p for applying changes.
 29. Binary reverse engineering
 go for strace for tracing system calls, ltrace to findout library calls
 strings,objdump and radare2 also useful to findout keygens and stuff in a binary.
-
-
